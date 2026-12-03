@@ -104,6 +104,13 @@ deploy:
   type: git
   repo: https://github.com/arriettyc/arriettyc.github.io.git
   branch: main
+  # Commit as the GitHub noreply address. GitHub's "Block command line pushes that
+  # expose my email" setting rejects pushes whose commits carry a private address
+  # (error GH007), and the deploy commits are public on the main branch forever.
+  # NOTE: hexo-deployer-git only applies these when it first creates .deploy_git,
+  # so after changing them, delete .deploy_git to have them take effect.
+  name: arriettyc
+  email: 6203492+arriettyc@users.noreply.github.com
 
 # Markdown
 markdown_it:

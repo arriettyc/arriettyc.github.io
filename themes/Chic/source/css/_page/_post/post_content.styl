@@ -1,6 +1,14 @@
 .post-content
   padding-top 2rem
-  text-align justify
+  // Ragged right, not justified. IBM Plex Mono is fixed-pitch and the browser has no
+  // hyphenation to fall back on here, so justifying could only stretch the word gaps
+  // themselves -- which opened visible rivers down the English paragraphs. CJK
+  // justifies cleanly, but it cannot be justified per-script from one declaration.
+  text-align start
+  // Chrome/Safari: balance the rag and avoid a one-word last line.
+  text-wrap pretty
+  // Long URLs and code-ish tokens should wrap rather than overflow the column.
+  overflow-wrap break-word
 
   h2,
   h3,

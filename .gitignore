@@ -45,3 +45,7 @@ _multiconfig.yml
 # Theme build artifacts
 themes/**/.DS_Store
 image/.DS_Store
+
+# Upstream font download cached by tools/build-cjk-font.py (17MB, re-fetchable)
+.cache/
+themes/Chic/source/fonts/noto-sans-sc/.subset-stamp
