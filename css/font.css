@@ -58,3 +58,25 @@
   font-weight: bold;
   font-style: italic;
 }
+@font-face {
+  font-family: "CJK Sans";
+  src: local("PingFang SC"), local("Hiragino Sans GB"), local("Microsoft YaHei"), local("Source Han Sans SC"), local("Noto Sans CJK SC"), local("Heiti SC"), local("WenQuanYi Micro Hei");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 86%;
+  ascent-override: 102.5%;
+  descent-override: 27.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "CJK Sans";
+  src: local("PingFang SC Semibold"), local("Hiragino Sans GB W6"), local("Microsoft YaHei Bold"), local("Source Han Sans SC Bold"), local("Heiti SC Medium");
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 86%;
+  ascent-override: 102.5%;
+  descent-override: 27.5%;
+  line-gap-override: 0%;
+}

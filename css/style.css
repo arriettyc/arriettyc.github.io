@@ -202,8 +202,54 @@ template {
   font-weight: bold;
   font-style: italic;
 }
+@font-face {
+  font-family: "CJK Sans";
+  src: local("PingFang SC"), local("Hiragino Sans GB"), local("Microsoft YaHei"), local("Source Han Sans SC"), local("Noto Sans CJK SC"), local("Heiti SC"), local("WenQuanYi Micro Hei");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 86%;
+  ascent-override: 102.5%;
+  descent-override: 27.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "CJK Sans";
+  src: local("PingFang SC Semibold"), local("Hiragino Sans GB W6"), local("Microsoft YaHei Bold"), local("Source Han Sans SC Bold"), local("Heiti SC Medium");
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 86%;
+  ascent-override: 102.5%;
+  descent-override: 27.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Noto Sans SC";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/noto-sans-sc/NotoSansSC-400-subset.woff2") format("woff2");
+  size-adjust: 88%;
+  ascent-override: 102.5%;
+  descent-override: 27.5%;
+  line-gap-override: 0%;
+  unicode-range: U+00B7, U+2018-201F, U+2026, U+2E80-2EFF, U+3000-303F, U+3040-30FF, U+3100-312F, U+31C0-31EF, U+3200-32FF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE4F, U+FF00-FFEF, U+20000-2FA1F;
+}
+@font-face {
+  font-family: "Noto Sans SC";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/noto-sans-sc/NotoSansSC-600-subset.woff2") format("woff2");
+  size-adjust: 88%;
+  ascent-override: 102.5%;
+  descent-override: 27.5%;
+  line-gap-override: 0%;
+  unicode-range: U+00B7, U+2018-201F, U+2026, U+2E80-2EFF, U+3000-303F, U+3040-30FF, U+3100-312F, U+31C0-31EF, U+3200-32FF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE4F, U+FF00-FFEF, U+20000-2FA1F;
+}
 html {
-  font-family: 'IBM Plex Mono', 'Noto Sans SC', 'Noto Sans JP', 'STSong', 'Songti SC', 'Noto Sans KR';
+  font-family: 'IBM Plex Mono', 'Noto Sans SC', 'CJK Sans', sans-serif;
 }
 html::-webkit-scrollbar {
   width: 8px;
@@ -885,7 +931,9 @@ header .menu label {
 }
 .post-content {
   padding-top: 2rem;
-  text-align: justify;
+  text-align: start;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
 }
 .post-content h2,
 .post-content h3,

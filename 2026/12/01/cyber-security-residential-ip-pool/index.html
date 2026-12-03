@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+    <meta name="author" content="Xin">
+
+
+
+
+
+<title>Cybersecurity, Residential IP Pool | Xin&#39;s Blog</title>
+
+
+
+    <link rel="icon" href="/image/avatar.png">
+
+
+
+
+    <!-- stylesheets list from _config.yml -->
+    
+    <link rel="stylesheet" href="/css/style.css">
+    
+
+
+
+    <!-- scripts list from _config.yml -->
+    
+    <script src="/js/script.js"></script>
+    
+    <script src="/js/tocbot.min.js"></script>
+    
+    <script src="/js/tagcloud3d.js"></script>
+    
+
+
+
+    
+    
+        
+    
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+<body>
+    <script>
+        // this function is used to check current theme before page loaded.
+        (() => {
+            const pagebody = document.getElementsByTagName('body')[0]
+
+            function setTheme(status) {
+
+                if (status === 'dark') {
+                    window.sessionStorage.theme = 'dark'
+                    pagebody.classList.add('dark-theme');
+
+                } else if (status === 'light') {
+                    window.sessionStorage.theme = 'light'
+                    pagebody.classList.remove('dark-theme');
+                }
+            };
+
+            setTheme(window.sessionStorage.theme)
+        })();
+    </script>
+
+    <div class="wrapper">
+        <header>
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-header header-logo"><a href="/">知りたいままに | Xin&#39;s Notebook</a></div>
+            <div class="menu navbar-right">
+                
+                <a class="menu-item" href="/archives">Posts</a>
+                
+                <a class="menu-item" href="/files/resume_0223.pdf">Resume</a>
+                
+                
+                <input id="switch_default" type="checkbox" class="switch_default">
+                <label for="switch_default" class="toggleBtn"></label>
+            </div>
+        </div>
+    </nav>
+
+    
+    <nav class="navbar-mobile" id="nav-mobile">
+        <div class="container">
+            <div class="navbar-header">
+                <div>
+                    <a href="/">知りたいままに | Xin&#39;s Notebook</a><a id="mobile-toggle-theme">·&nbsp;Light</a>
+                </div>
+                <div class="menu-toggle" onclick="mobileBtn()">
+                    <svg class="menu-icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M4.5 17.27q-.213 0-.356-.145T4 16.768t.144-.356t.356-.143h15q.213 0 .356.144q.144.144.144.357t-.144.356t-.356.143zm0-4.77q-.213 0-.356-.144T4 11.999t.144-.356t.356-.143h15q.213 0 .356.144t.144.357t-.144.356t-.356.143zm0-4.77q-.213 0-.356-.143Q4 7.443 4 7.23t.144-.356t.356-.143h15q.213 0 .356.144T20 7.23t-.144.356t-.356.144z"/></svg>
+                    <svg class="close-icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Material Symbols Light by Google - https://github.com/google/material-design-icons/blob/master/LICENSE --><path fill="currentColor" d="m12 12.708l-5.246 5.246q-.14.14-.344.15t-.364-.15t-.16-.354t.16-.354L11.292 12L6.046 6.754q-.14-.14-.15-.344t.15-.364t.354-.16t.354.16L12 11.292l5.246-5.246q.14-.14.345-.15q.203-.01.363.15t.16.354t-.16.354L12.708 12l5.246 5.246q.14.14.15.345q.01.203-.15.363t-.354.16t-.354-.16z"/></svg>
+                </div>
+            </div>
+            <div class="menu" id="mobile-menu">
+                
+                <a class="menu-item" href="/archives">Posts</a>
+                
+                <a class="menu-item" href="/files/resume_0223.pdf">Resume</a>
+                
+            </div>
+        </div>
+    </nav>
+
+</header>
+<script>
+    var mobileBtn = function f() {
+        var toggleMenu = document.getElementsByClassName("menu-toggle")[0];
+        var mobileMenu = document.getElementById("mobile-menu");
+        if (toggleMenu.classList.contains("active")) {
+            toggleMenu.classList.remove("active")
+            mobileMenu.classList.remove("active")
+        } else {
+            toggleMenu.classList.add("active")
+            mobileMenu.classList.add("active")
+        }
+    }
+</script>
+            <div class="main">
+                <div class="container">
+    
+    
+        <div class="post-toc">
+    <div class="tocbot-list">
+    </div>
+    <div class="tocbot-list-menu">
+        <a class="tocbot-toc-expand" onclick="expand_toc()">Expand all</a>
+        <a onclick="go_top()">Back to top</a>
+        <a onclick="go_bottom()">Go to bottom</a>
+    </div>
+</div>
+
+<script>
+    var tocbot_timer;
+    var DEPTH_MAX = 6; // 为 6 时展开所有
+    var tocbot_default_config = {
+        tocSelector: '.tocbot-list',
+        contentSelector: '.post-content',
+        headingSelector: 'h1, h2, h3, h4, h5',
+        orderedList: false,
+        scrollSmooth: true,
+        onClick: extend_click,
+    };
+
+    function extend_click() {
+        clearTimeout(tocbot_timer);
+        tocbot_timer = setTimeout(function() {
+            tocbot.refresh(obj_merge(tocbot_default_config, {
+                hasInnerContainers: true
+            }));
+        }, 420); // 这个值是由 tocbot 源码里定义的 scrollSmoothDuration 得来的
+    }
+
+    document.ready(function() {
+        tocbot.init(obj_merge(tocbot_default_config, {
+            collapseDepth: 1
+        }));
+    });
+
+    function expand_toc() {
+        var b = document.querySelector('.tocbot-toc-expand');
+        var expanded = b.getAttribute('data-expanded');
+        expanded ? b.removeAttribute('data-expanded') : b.setAttribute('data-expanded', true);
+        tocbot.refresh(obj_merge(tocbot_default_config, {
+            collapseDepth: expanded ? 1 : DEPTH_MAX
+        }));
+        b.innerText = expanded ? 'Expand all' : 'Collapse all';
+    }
+
+    function go_top() {
+        window.scrollTo(0, 0);
+    }
+
+    function go_bottom() {
+        window.scrollTo(0, document.body.scrollHeight);
+    }
+
+    function obj_merge(target, source) {
+        for (var item in source) {
+            if (source.hasOwnProperty(item)) {
+                target[item] = source[item];
+            }
+        }
+        return target;
+    }
+</script>
+    
+
+    
+    <article class="post-wrap">
+        <header class="post-header">
+            <h1 class="post-title">Cybersecurity, Residential IP Pool</h1>
+            
+                <div class="post-meta">
+                    
+                        Author: <a itemprop="author" rel="author" href="/">Xin</a>
+                    
+
+                    
+                        <span class="post-time">
+                        Date: <a href="#">December 1, 2026&nbsp;&nbsp;21:14:08</a>
+                        </span>
+                    
+                    
+                </div>
+            
+        </header>
+
+        <div class="post-content">
+            <p>Cyberattacks have become far more <em>interesting</em> in the era of AI.</p>
+<p>I like to think of them as the Defense Against the Dark Arts in the <em>Harry Potter</em> series, constantly evolving, subtle, and requiring equally clever countermeasures.</p>
+<p>Recently, I learnt an inventorying the form (摸底表单结构) bot behaviors which does not targeting on form submittion (i.e. /signin /signup) but a preperation and evaluation of putting up scripts to attach a site. It is like a burglar checking where the doors, locks, and cameras are without trying to break in yet.</p>
+<p>Of course, this is done using bots with rotating IP addresses. To bypass standard commercial VPN and datacenter IP blocks, operators purchase access to <strong>residential IP pools</strong>. The pool can be very huge, the rotated residential ips have literally no way to block or throtthling. Per visit, per ip, a few pages, leave.</p>
+<p>These residential ips are real ips, from your home wifi (or starlink nowdays), via your mobile.</p>
+<h2 id="Residential-IP-Pool">Residential IP Pool</h2>
+<blockquote>
+<p>Where do the operators get the residential ips?</p>
+<p>Free app you installed on your mobile, quite commonly.</p>
+</blockquote>
+<p>free app installation -&gt;<br>
+app developer partners with a proxy network to bundle a third-party monetization SDK into the app -&gt;<br>
+the SDK maintains a persistent background connection (socket) with the proxy provider’s server -&gt;<br>
+when the phone is idle, charging, and connected to the internet (wifi or roaming data), the SDK silently routes a web request through the device to visit a target page and sends the response back -&gt;<br>
+just like that, the form inventory step is completed through a legitimate consumer IP.</p>
+<p>This is not very hard to understand, it is a real revenue stream for many free app developers. Typically, disclosure of this SDK is buried deep inside lengthy Terms of Service and Privacy Policies. Even tech-savvy users rarely read those agreements word for word before installing a free app, let alone everyday users who may not be aware of background proxy abuse.</p>
+<p>To reduce legal risks, these proxy providers prefer countries like KH, LT, NL etc</p>
+<h2 id="Credential-Stuffing-Pass">Credential-Stuffing Pass</h2>
+<p>Websites or web-services block single IP address that make thousands of failed login attempts, attackers route each login attempt through a different residential ip address (like a real home internet connection). If the bot operator already has a large pool of clean residential proxies, they can easily swith from sliently “inventorying” the page to running a full credential-stuffing pass at scale.</p>
+<p>一旦他们完成了前期的“表单摸底”，随时可以切换到真正的批量撞库阶段。</p>
+<p>Credential-stuffing stage,</p>
+<ol>
+<li>operator script picks one email:pwd from past third party data breaches.</li>
+<li>sends login request via residential ip at a steady, low and slow rate</li>
+<li>inspect the server response, store the “Hit” email:pwd ones.</li>
+</ol>
+<h2 id="Next-Step-and-Monetization">Next Step and Monetization</h2>
+<p>Once the pass finishes, valid accounts are either tested further or sold on underground markets.</p>
+<p>Consider a hypothetical scenario: an attacker successfully credential-stuffs the personal account of an employee at a well-known company, discovers password reuse on their work credentials, and uses that foothold to intrude into the business’s core internal systems. What started as a quiet one-second page load on a login form becomes the entry point for a much larger breach.</p>
+<h2 id="What-I-Will-Do">What I Will Do</h2>
+<ol>
+<li><strong>Build monitoring and metrics to catch early signals:</strong> Track traffic patterns, form views, and authentication events so reconnaissance activity stands out before it escalates into an attack.</li>
+<li><strong>Offload critical security flows to established providers:</strong> Hand over sensitive operations, such as user auth, login protection, and transactions, to mature, battle-tested platforms rather than reinventing the wheel.</li>
+<li><strong>Learn offense to strengthen the defense:</strong> Attack and defense are two sides of the same coin (是矛也是盾). Understanding how attackers probe and exploit systems directly informs better ways to protect them.</li>
+<li><strong>Replicate critical assets and rotate secrets periodically:</strong> Maintain reliable backups of important data and regularly rotate API keys, tokens, and credentials to limit the blast radius if anything is ever exposed.</li>
+</ol>
+<hr>
+<p>In the end, I want to leave you with a quoate from the beloved Warren Buffett,</p>
+<blockquote>
+<p><em>Kindness is costless but also priceless.</em></p>
+</blockquote>
+
+        </div>
+
+        
+            <section class="post-copyright">
+                
+                    <p class="copyright-item">
+                        <span>Author:</span>
+                        <span>Xin</span>
+                    </p>
+                
+                
+                    <p class="copyright-item">
+                        <span>Permalink:</span>
+                        <span><a href="https://arriettyc.github.io/2026/12/01/cyber-security-residential-ip-pool/">https://arriettyc.github.io/2026/12/01/cyber-security-residential-ip-pool/</a></span>
+                    </p>
+                
+                
+                    <p class="copyright-item">
+                        <span>License:</span>
+                        <span>Copyright (c) 2019 <a target="_blank" rel="noopener" href="http://creativecommons.org/licenses/by-nc/4.0/">CC-BY-NC-4.0</a> LICENSE</span>
+                    </p>
+                
+                
+
+            </section>
+        
+        <section class="post-tags">
+            <div>
+                <span>Tag(s):</span>
+                <span class="tag">
+                    
+                    
+                        <a href="/tags/cybersecurity/"># cybersecurity</a>
+                    
+                        
+                </span>
+            </div>
+            <div>
+                <a href="javascript:window.history.back();">back</a>
+                <span>· </span>
+                <a href="/">home</a>
+            </div>
+        </section>
+        <section class="post-nav">
+            
+            
+            <a class="next" rel="next" href="/2026/07/02/50-less-vram-smart-token-compaction-for-long-context-sft/">Smart Token Compaction for Long-Context Supervised Training</a>
+            
+        </section>
+
+
+    </article>
+</div>
+
+            </div>
+            <footer id="footer" class="footer">
+    <div class="copyright">
+        <span>© Xin | Powered by <a href="https://hexo.io" target="_blank">Hexo</a> & <a href="https://github.com/Siricee/hexo-theme-Chic" target="_blank">Chic</a></span>
+    </div>
+</footer>
+
+    </div>
+</body>
+
+</html>
